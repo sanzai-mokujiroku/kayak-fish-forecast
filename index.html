@@ -389,7 +389,7 @@
         <li><b>季節（旬）</b>……月ごとの「旬」。産卵や回遊のタイミングなど、水温だけでは分からない「その時期に岸近くにいるか」。富山県沿岸の10年分の月別漁獲をもとにしています。月の境目で急に変わらないよう日割りでつないでいます</li>
         <li><b>潮</b>……潮回りと、その時間に潮が動いているか（止まっている時間は点が下がります）。富山湾は潮位差が小さいので、効き目は控えめです</li>
         <li><b>時合</b>……日の出・日の入りを基準にした朝夕マズメ。夜行性の魚は夜に点が上がります</li>
-        <li><b>天気・気圧</b>……荒天前の低気圧、雨後の濁り（前日・前々日の雨も数えます）など</li>
+        <li><b>天気・気圧</b>……荒天前の低気圧、雨後の濁り（前日・前々日の雨も数えます）など。澄んだ潮を好むアオリイカ・メバル・ケンサキイカは、雨のあと最大2割下げます</li>
       </ul>
       <p class="note">これらを魚種ごとに重み付けして1時間ごとに採点し、<b>その日のいちばんいい3時間の平均</b>を「その日の点」にしています（いい時間が1時間だけの日より、長く続く日を上に）。判定の中身は、釣りの本や記事で語られてきた通説と、富山県の漁獲の統計をもとにした「ルール」です。</p>
 
@@ -432,7 +432,7 @@
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
     利用状況を知るため、開かれた回数を数えています（GoatCounter・クッキー不使用・個人は特定しません）。<br>
-    <span style="opacity:.7">版 2026-12-01 v32（判定を見直し：旬を富山県の10年分の漁獲に合わせた・水温の補正・前日までの雨・潮の効きを富山湾向けに・その日の点は上位3時間の平均・◎の線を引き直し）</span>
+    <span style="opacity:.7">版 2026-12-02 v33（アジの適水温を資料に合わせた・雨のあとの濁りを、澄み潮を好む魚にしっかり効かせる。v32：旬を富山県の10年分の漁獲に合わせた ほか）</span>
   </p>
 </div>
 
@@ -472,7 +472,7 @@ const SPECIES = [
     tips:'澄んだ潮＆朝夕マズメが鍵。富山湾は秋（10〜11月）が本番で、春は数が少ない。'
   },
   { id:'buri', name:'青物（ブリ・ガンド）', emoji:'🐟',
-    temp:{ideal:[13,20], ok:[9,25]},
+    temp:{ideal:[13,20], ok:[9,25]},  // 10〜25℃の海を季節で回遊（北海道立総合研究機構）。寒ブリは富山湾の水温12〜14℃の時期（11〜1月）が最盛期
     depth:'surface',
     season:{1:.75,2:.45,3:.25,4:.35,5:.45,6:.4,7:.25,8:.25,9:.35,10:.5,11:.75,12:.9},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:1, mid:.8, small:.4}, clarity:'any',
@@ -502,7 +502,7 @@ const SPECIES = [
     tips:'夕マズメ＆根周りの潮が動く時。夏はキジハタ、冬でもカサゴは狙える。'
   },
   { id:'flat', name:'フラット（ヒラメ・マゴチ）', emoji:'🐠',
-    temp:{ideal:[13,21], ok:[8,26]},
+    temp:{ideal:[13,21], ok:[8,26]},  // 8℃前後でほぼ食わず7.5℃以下で摂餌停止（青森県の飼育試験）・25℃以上で不調（山形県）。富山では冬〜春に多く獲れる
     depth:'bottom',
     season:{1:.8,2:.65,3:.6,4:.7,5:.7,6:.55,7:.4,8:.35,9:.4,10:.5,11:.65,12:.85},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'sasa',
@@ -512,7 +512,7 @@ const SPECIES = [
     tips:'ベイト接岸＆ササ濁り＆マズメ。秋春はヒラメ、夏はマゴチ。'
   },
   { id:'aji', name:'アジ', emoji:'🎏',
-    temp:{ideal:[15,23], ok:[10,27]},
+    temp:{ideal:[16,21], ok:[10,27]},  // 適水温16〜20℃（島根県水産技術センター）。富山では2〜3月の10℃台でも獲れている
     depth:'mid',
     season:{1:.45,2:.45,3:.5,4:.6,5:.9,6:.9,7:.65,8:.5,9:.5,10:.55,11:.6,12:.55},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'any',
@@ -552,7 +552,7 @@ const SPECIES = [
     tips:'鯛ラバやエサで潮を流して探る。春の乗っ込みと秋がチャンス、日中もいける。'
   },
   { id:'suzuki', name:'スズキ（シーバス）', emoji:'🌊',
-    temp:{ideal:[12,22], ok:[7,27]},
+    temp:{ideal:[12,22], ok:[7,27]},  // 産卵期は12〜2月で沿岸の岩礁に来る（三重県・環境省資料）。富山では12〜1月に最も多く獲れる
     depth:'surface',
     season:{1:.8,2:.4,3:.35,4:.55,5:.55,6:.4,7:.3,8:.3,9:.35,10:.4,11:.55,12:.9},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'sasa',
@@ -873,6 +873,10 @@ function scoreSpecies(env, sp, scope, nowHour){
   const tS=(deep? sp.deepTemp : tempScore(wt, sp))*trendF;
   const seaS=smoothMonthly(sp.season, env.dateStr, .4);
   const wS=weatherScore(env, sp);
+  // 澄んだ潮を好む魚（アオリイカ・メバル・ケンサキイカ）は、雨のあとの濁りで全体を下げる。
+  // 天気の重さ（5〜12%）だけでは大雨の翌日でも1点ほどしか動かなかったため（2026-12-01）。前日・前々日の雨も含む
+  const pr=(env.precEff!=null? env.precEff : env.precDay)||0;
+  const murkF = sp.clarity==='clear'? (pr>25? .8 : pr>15? .88 : pr>5? .95 : 1) : 1;
   const type=env.tideDay?env.tideDay.type:'mid';
   const typeS=sp.tideType[type];
   const ex=env.tideDay?env.tideDay.extremes:[];
@@ -887,8 +891,8 @@ function scoreSpecies(env, sp, scope, nowHour){
     const tideK = (env.tideDay&&env.tideDay.range!=null)? clamp(env.tideDay.range/120,.4,1) : 1;
     const tideF = .6 + (tideRaw-.6)*tideK;
     const timeF = timeFactorAt(h, sr, ss, sp);
-    const total = tS*sp.weight.temp + seaS*sp.weight.season + tideF*sp.weight.tide
-                + timeF*sp.weight.time + wS*sp.weight.weather;
+    const total = (tS*sp.weight.temp + seaS*sp.weight.season + tideF*sp.weight.tide
+                + timeF*sp.weight.time + wS*sp.weight.weather) * murkF;
     hourly.push({h, score:clamp(total,0,1), move, tideF, timeF, label:timeLabel(h,sr,ss)});
   }
   const peak = pickRep(hourly, scope||'day', sr, ss, nowHour);
