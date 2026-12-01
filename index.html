@@ -385,13 +385,17 @@
 
       <h3>何を見て判定しているか</h3>
       <ul>
-        <li><b>水温</b>……魚種ごとに得意な水温帯があります。ここが一番効きます（下の「夏の水温」も読んでください）</li>
-        <li><b>季節</b>……月ごとの「旬」。産卵や回遊のタイミング</li>
-        <li><b>潮</b>……潮回りと、その時間に潮が動いているか（止まっている時間は点が下がります）</li>
+        <li><b>水温</b>……魚種ごとに得意な水温帯があります。ここが一番効きます（下の「夏の水温」も読んでください）。予報の水温は実測より少し高めに出るので、0.6℃差し引いています。<b>3日で急に下がった直後</b>は少し点を下げます</li>
+        <li><b>季節（旬）</b>……月ごとの「旬」。産卵や回遊のタイミングなど、水温だけでは分からない「その時期に岸近くにいるか」。富山県沿岸の10年分の月別漁獲をもとにしています。月の境目で急に変わらないよう日割りでつないでいます</li>
+        <li><b>潮</b>……潮回りと、その時間に潮が動いているか（止まっている時間は点が下がります）。富山湾は潮位差が小さいので、効き目は控えめです</li>
         <li><b>時合</b>……日の出・日の入りを基準にした朝夕マズメ。夜行性の魚は夜に点が上がります</li>
-        <li><b>天気・気圧</b>……荒天前の低気圧、雨後の濁りなど</li>
+        <li><b>天気・気圧</b>……荒天前の低気圧、雨後の濁り（前日・前々日の雨も数えます）など</li>
       </ul>
-      <p class="note">これらを魚種ごとに重み付けして合計し、100点満点で採点しています。判定の中身は、釣りの本や記事で語られてきた通説をもとにした「ルール」です。</p>
+      <p class="note">これらを魚種ごとに重み付けして1時間ごとに採点し、<b>その日のいちばんいい3時間の平均</b>を「その日の点」にしています（いい時間が1時間だけの日より、長く続く日を上に）。判定の中身は、釣りの本や記事で語られてきた通説と、富山県の漁獲の統計をもとにした「ルール」です。</p>
+
+      <h3>答え合わせ——富山湾の漁獲と比べた</h3>
+      <p>点数の付け方が正しいかを確かめるため、ツールの「月ごとの平均点」と、富山県沿岸で実際に魚が獲れる月（2013〜2022年の10年平均、富山県水産研究所 研究報告 第6号）を、漁獲データのある12魚種で比べています。月の順番がどれだけ一致するか（1＝完全一致、0＝無関係）は、<b>見直し前の0.41から0.74</b>に上がりました。</p>
+      <p class="note">漁獲は定置網など漁業の数字で、釣りやすさそのものではありません。また旬の表はこのデータも使って作っているので、この数字は「矛盾がないか」の確認で、当たるかどうかの証明ではありません。本当の答え合わせは、釣行ログの記録がたまってから行います。キス・メバル・ケンサキイカは統計がなく、カワハギはウマヅラハギと合算のため比べていません。</p>
 
       <h3>夏の水温——表面と、底は違う</h3>
       <p>予報で取れる水温は<b>海の「表面」の温度</b>です。ところが夏は、日射で海の上の方が温まり、その下に冷たい層が残ります（<b>水温躍層</b>）。富山県水産研究所の観測では、8月はじめに表面が28〜29℃のとき、水深30mは22〜24℃、50mは20〜22℃ほどでした。秋になると上下が混ざって差が縮み、10月以降はほぼ同じになります。</p>
@@ -428,7 +432,7 @@
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
     利用状況を知るため、開かれた回数を数えています（GoatCounter・クッキー不使用・個人は特定しません）。<br>
-    <span style="opacity:.7">版 2026-12-01 v31（旬の点数を日割りに。月をまたいでも急に変わらない）</span>
+    <span style="opacity:.7">版 2026-12-01 v32（判定を見直し：旬を富山県の10年分の漁獲に合わせた・水温の補正・前日までの雨・潮の効きを富山湾向けに・その日の点は上位3時間の平均・◎の線を引き直し）</span>
   </p>
 </div>
 
@@ -460,7 +464,7 @@ const SPECIES = [
   { id:'aori', name:'アオリイカ', emoji:'🦑',
     temp:{ideal:[19,24], ok:[15,27]},
     depth:'mid',
-    season:{1:.15,2:.1,3:.2,4:.4,5:.5,6:.5,7:.35,8:.5,9:.85,10:1,11:1,12:.5},  // 富山湾の水揚げは10〜11月に集中・春はごくわずか（富山県水産試験場 2003／漁況概報）
+    season:{1:.15,2:.15,3:.15,4:.25,5:.25,6:.25,7:.2,8:.25,9:.45,10:.8,11:1,12:.55},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.8, mid:1, small:.6}, clarity:'clear',
     time:{morning:1, day:.4, evening:1, night:.75},
     weight:{temp:.38, season:.24, tide:.18, time:.14, weather:.06},
@@ -468,9 +472,9 @@ const SPECIES = [
     tips:'澄んだ潮＆朝夕マズメが鍵。富山湾は秋（10〜11月）が本番で、春は数が少ない。'
   },
   { id:'buri', name:'青物（ブリ・ガンド）', emoji:'🐟',
-    temp:{ideal:[15,21], ok:[12,25]},
+    temp:{ideal:[13,20], ok:[9,25]},
     depth:'surface',
-    season:{1:.3,2:.2,3:.3,4:.5,5:.6,6:.6,7:.5,8:.5,9:.8,10:1,11:1,12:.7},
+    season:{1:.75,2:.45,3:.25,4:.35,5:.45,6:.4,7:.25,8:.25,9:.35,10:.5,11:.75,12:.9},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:1, mid:.8, small:.4}, clarity:'any',
     time:{morning:1, day:.4, evening:.7, night:.3},
     weight:{temp:.28, season:.24, tide:.22, time:.18, weather:.08},
@@ -480,7 +484,7 @@ const SPECIES = [
   { id:'kobuRI', name:'小型青物（ツバイソ・サゴシ）', emoji:'🐠',
     temp:{ideal:[19,26], ok:[15,28]},
     depth:'surface',
-    season:{1:.2,2:.2,3:.3,4:.5,5:.7,6:.8,7:.9,8:.9,9:1,10:1,11:.9,12:.5},
+    season:{1:.35,2:.2,3:.2,4:.3,5:.45,6:.5,7:.55,8:.65,9:.9,10:1,11:.9,12:.7},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:1, mid:.9, small:.6}, clarity:'any',
     time:{morning:1, day:.6, evening:.9, night:.3},
     weight:{temp:.26, season:.26, tide:.2, time:.2, weather:.08},
@@ -490,7 +494,7 @@ const SPECIES = [
   { id:'hata', name:'根魚（キジハタ・カサゴ）', emoji:'🐡',
     temp:{ideal:[18,26], ok:[10,29]},
     depth:'bottom',
-    season:{1:.4,2:.4,3:.5,4:.6,5:.7,6:.9,7:1,8:1,9:1,10:.9,11:.6,12:.5},
+    season:{1:.25,2:.25,3:.25,4:.3,5:.3,6:.45,7:.6,8:.75,9:.95,10:.95,11:.55,12:.25},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.7}, clarity:'any',
     time:{morning:.9, day:.5, evening:1, night:1},
     weight:{temp:.3, season:.22, tide:.2, time:.2, weather:.08},
@@ -498,9 +502,9 @@ const SPECIES = [
     tips:'夕マズメ＆根周りの潮が動く時。夏はキジハタ、冬でもカサゴは狙える。'
   },
   { id:'flat', name:'フラット（ヒラメ・マゴチ）', emoji:'🐠',
-    temp:{ideal:[16,23], ok:[12,27]},
+    temp:{ideal:[13,21], ok:[8,26]},
     depth:'bottom',
-    season:{1:.4,2:.4,3:.6,4:.7,5:.6,6:.7,7:.8,8:.8,9:.9,10:1,11:.9,12:.6},
+    season:{1:.8,2:.65,3:.6,4:.7,5:.7,6:.55,7:.4,8:.35,9:.4,10:.5,11:.65,12:.85},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'sasa',
     time:{morning:1, day:.5, evening:.9, night:.4},
     weight:{temp:.32, season:.22, tide:.2, time:.18, weather:.08},
@@ -508,9 +512,9 @@ const SPECIES = [
     tips:'ベイト接岸＆ササ濁り＆マズメ。秋春はヒラメ、夏はマゴチ。'
   },
   { id:'aji', name:'アジ', emoji:'🎏',
-    temp:{ideal:[18,24], ok:[14,27]},
+    temp:{ideal:[15,23], ok:[10,27]},
     depth:'mid',
-    season:{1:.3,2:.3,3:.4,4:.5,5:.6,6:.7,7:.9,8:1,9:1,10:1,11:.8,12:.4},
+    season:{1:.45,2:.45,3:.5,4:.6,5:.9,6:.9,7:.65,8:.5,9:.5,10:.55,11:.6,12:.55},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'any',
     time:{morning:1, day:.5, evening:1, night:1},
     weight:{temp:.3, season:.25, tide:.2, time:.2, weather:.05},
@@ -530,7 +534,7 @@ const SPECIES = [
   { id:'tachi', name:'タチウオ', emoji:'🗡️',
     temp:{ideal:[20,27], ok:[16,29]},
     depth:'mid',
-    season:{1:.2,2:.2,3:.2,4:.3,5:.4,6:.5,7:.7,8:1,9:1,10:1,11:.7,12:.4},
+    season:{1:.25,2:.15,3:.15,4:.2,5:.4,6:.75,7:.75,8:.65,9:.8,10:1,11:.85,12:.6},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'any',
     time:{morning:1, day:.3, evening:1, night:1},
     weight:{temp:.3, season:.25, tide:.2, time:.2, weather:.05},
@@ -540,7 +544,7 @@ const SPECIES = [
   { id:'madai', name:'マダイ（真鯛）', emoji:'🌸',
     temp:{ideal:[15,23], ok:[12,26]},
     depth:'bottom',
-    season:{1:.4,2:.4,3:.6,4:.9,5:1,6:.7,7:.6,8:.6,9:.8,10:1,11:.9,12:.5},
+    season:{1:.3,2:.25,3:.3,4:.7,5:1,6:.75,7:.5,8:.4,9:.4,10:.45,11:.5,12:.4},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:1, mid:.9, small:.5}, clarity:'any',
     time:{morning:1, day:.6, evening:.9, night:.4},
     weight:{temp:.3, season:.24, tide:.24, time:.15, weather:.07},
@@ -548,9 +552,9 @@ const SPECIES = [
     tips:'鯛ラバやエサで潮を流して探る。春の乗っ込みと秋がチャンス、日中もいける。'
   },
   { id:'suzuki', name:'スズキ（シーバス）', emoji:'🌊',
-    temp:{ideal:[14,24], ok:[8,27]},
+    temp:{ideal:[12,22], ok:[7,27]},
     depth:'surface',
-    season:{1:.5,2:.5,3:.6,4:.7,5:.7,6:.7,7:.7,8:.7,9:.8,10:.9,11:.8,12:.6},
+    season:{1:.8,2:.4,3:.35,4:.55,5:.55,6:.4,7:.3,8:.3,9:.35,10:.4,11:.55,12:.9},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.9, mid:1, small:.6}, clarity:'sasa',
     time:{morning:1, day:.4, evening:1, night:.9},
     weight:{temp:.25, season:.2, tide:.22, time:.23, weather:.1},
@@ -560,7 +564,7 @@ const SPECIES = [
   { id:'chinu', name:'クロダイ（チヌ）', emoji:'🖤',
     temp:{ideal:[16,26], ok:[12,29]},
     depth:'surface',
-    season:{1:.4,2:.4,3:.6,4:.8,5:.9,6:.9,7:.8,8:.8,9:.8,10:.7,11:.5,12:.4},
+    season:{1:.3,2:.3,3:.45,4:.75,5:.95,6:.9,7:.75,8:.7,9:.55,10:.4,11:.35,12:.35},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.8, mid:1, small:.7}, clarity:'any',
     time:{morning:.9, day:.7, evening:.9, night:.6},
     weight:{temp:.3, season:.24, tide:.2, time:.16, weather:.1},
@@ -570,7 +574,7 @@ const SPECIES = [
   { id:'kamasu', name:'カマス', emoji:'⚡',
     temp:{ideal:[18,26], ok:[15,28]},
     depth:'surface',
-    season:{1:.2,2:.2,3:.2,4:.3,5:.4,6:.4,7:.5,8:.6,9:.8,10:1,11:.9,12:.5},
+    season:{1:.15,2:.15,3:.15,4:.2,5:.25,6:.25,7:.25,8:.3,9:.65,10:1,11:.85,12:.45},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.8, mid:1, small:.7}, clarity:'any',
     time:{morning:1, day:.5, evening:1, night:.6},
     weight:{temp:.3, season:.28, tide:.16, time:.2, weather:.06},
@@ -612,7 +616,7 @@ const SPECIES = [
   // 深場は潮が速すぎると底が取れないので、大潮は下げる。夜は出ない前提。
   { id:'akamutsu', name:'アカムツ（ノドグロ）', emoji:'🏮',
     depth:'deep', deepTemp:.85,
-    season:{1:.1,2:.1,3:.1,4:.25,5:.7,6:.8,7:.9,8:.9,9:1,10:1,11:.9,12:.35},
+    season:{1:.3,2:.3,3:.35,4:.45,5:.65,6:.75,7:.85,8:.95,9:.95,10:.8,11:.65,12:.4},  // 旬＝富山県沿岸の月別漁獲割合（2013〜2022年・水産研究所 研究報告第6号）7割＋釣りの経験則3割（2026-12-01）
     tideType:{big:.6, mid:1, small:.9}, clarity:'any',
     time:{morning:.9, day:.8, evening:.8, night:.1},
     weight:{temp:.1, season:.4, tide:.25, time:.15, weather:.1},
@@ -638,6 +642,10 @@ function weekdayOf(dateStr){ const [y,m,d]=dateStr.split('-').map(Number); retur
 function mdLabel(dateStr){ const [,m,d]=dateStr.split('-').map(Number); return `${m}/${d}`; }
 function mdjp(dateStr){ const [,m,d]=dateStr.split('-').map(Number); return `${m}月${d}日`; }
 function monthOf(dateStr){ return +dateStr.slice(5,7); }
+function shiftDate(dateStr,days){ const d=new Date(dateStr+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
+// 水温の補正（℃）：気象モデルの水温は、水産研究所が実際に測った富山湾の水温（17定点平均）より高めに出る。
+// 2025-12〜2026-08の観測6回で、モデル−実測の平均は +0.63℃（6回中5回で高め）。その分を差し引く（2026-12-01）。
+const SST_BIAS = -0.6;
 // 月ごとの表（旬・水温の層の差）を、日付でなめらかにつなぐ。
 // 各月の値は「その月の真ん中（15日ごろ）」の値とみなし、前後の月と日割りで直線的に混ぜる。
 // これで月末→月初に点数が段差のように変わらない（例：11/30と12/1がほぼ同じ点になる）。
@@ -675,7 +683,7 @@ function escapeHtml(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&
 //=================== データ取得 ===================
 async function getJSON(url){ const r=await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }
 async function fetchWeather(lat,lon){
-  const base=`latitude=${lat}&longitude=${lon}&timezone=${encodeURIComponent(TZ)}&forecast_days=${FORECAST_DAYS}`;
+  const base=`latitude=${lat}&longitude=${lon}&timezone=${encodeURIComponent(TZ)}&forecast_days=${FORECAST_DAYS}&past_days=7`;
   const wxUrl=`https://api.open-meteo.com/v1/forecast?${base}`
     +`&hourly=wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,precipitation`
     +`&daily=weather_code,sunrise,sunset,precipitation_sum&wind_speed_unit=ms`;
@@ -731,7 +739,11 @@ function buildEnv(data, dayOffset){
       if(sst[mi]!=null){ sstSum+=sst[mi]; sstN++; }
     }
   }
-  const sstAvg = sstN? sstSum/sstN : null;
+  const sstAvg = sstN? sstSum/sstN + SST_BIAS : null;
+  // 水温の上がり下がり：3日前の同じ時間帯の平均との差（℃）。補正値は両方に入るので差には影響しない
+  const sstDayAvg=(ds)=>{ let a=0,n=0; for(let h=5;h<=19;h++){ const mi=mt.length?idxAt(mt,ds,h):-1; if(mi>=0&&sst[mi]!=null){a+=sst[mi];n++;} } return n?a/n:null; };
+  const d3=shiftDate(dateStr,-3), sst3=sstDayAvg(d3);
+  const sstTrend = (sstAvg!=null && sst3!=null)? (sstAvg-SST_BIAS)-sst3 : null;
 
   // 天気（日別）
   const di=dailyIdx(wx.daily.time,dateStr);
@@ -739,6 +751,9 @@ function buildEnv(data, dayOffset){
   const sunrise = di>=0 && wx.daily.sunrise? hm2dec(wx.daily.sunrise[di].slice(11,16)) : 5;
   const sunset  = di>=0 && wx.daily.sunset ? hm2dec(wx.daily.sunset[di].slice(11,16))  : 19;
   const precDay = di>=0 && wx.daily.precipitation_sum!=null? wx.daily.precipitation_sum[di] : precSum;
+  // 濁りは雨の翌日・翌々日まで残る（川の水が海に出るまで時間がかかる）。前日6割・前々日3割を足す
+  const precOf=(ds)=>{ const k=dailyIdx(wx.daily.time,ds); return (k>=0&&wx.daily.precipitation_sum)? (wx.daily.precipitation_sum[k]||0) : 0; };
+  const precEff = (precDay||0) + .6*precOf(shiftDate(dateStr,-1)) + .3*precOf(shiftDate(dateStr,-2));
 
   // 潮汐
   let tideDay=null;
@@ -772,7 +787,7 @@ function buildEnv(data, dayOffset){
   else if(maxWind>WIND_GO) safety='CAUTION';
 
   return {dateStr,month,sstAvg,maxWind,maxWave,anyWave,windDir:(idxAt(wt,dateStr,9)>=0?wdir[idxAt(wt,dateStr,9)]:null),
-    dayCode,sunrise,sunset,precDay,presMin,thunder,tideDay,safety};
+    dayCode,sunrise,sunset,precDay,precEff,presMin,thunder,tideDay,safety,sstTrend};
 }
 
 //=================== 水温の層補正（サーモクライン） ===================
@@ -806,7 +821,7 @@ function tempScore(t, sp){
 function weatherScore(env, sp){
   let s=.72;
   if(env.presMin<1004) s+=.12; else if(env.presMin<1010) s+=.05;   // 低気圧接近は活性↑
-  const p=env.precDay||0;
+  const p=(env.precEff!=null? env.precEff : env.precDay)||0;
   if(sp.clarity==='clear'){ if(p>15) s-=.28; else if(p>5) s-=.14; }         // 澄み好み→濁りに弱い
   else if(sp.clarity==='sasa'){ if(p>=1&&p<=12) s+=.12; else if(p>25) s-=.12; } // ササ濁り歓迎、出水は×
   if(env.thunder) s-=.1;
@@ -830,6 +845,12 @@ function timeLabel(h, sr, ss){
 }
 // 見せ方(スコープ)に応じて、代表となる時間帯セル(rep)を選ぶ
 // all=終日 / day=日中(日の出〜日の入) / now=今から(今の時刻以降の日中)
+function topHours(hourly, scope, sr, ss, nowHour, n){
+  const isDay = (h)=> h>=Math.floor(sr) && h<=Math.ceil(ss);
+  const ok=(c)=> scope==='all'? true : scope==='now'? (isDay(c.h)&&(nowHour==null||c.h>=nowHour)) : scope==='my'? (c.h>=MY_FROM&&c.h<=MY_TO) : isDay(c.h);
+  let L=hourly.filter(ok); if(!L.length) L=hourly.slice();
+  return L.slice().sort((a,b)=>b.score-a.score).slice(0,n);
+}
 function pickRep(hourly, scope, sr, ss, nowHour){
   const isDay = (h)=> h>=Math.floor(sr) && h<=Math.ceil(ss);
   const inScope = (c)=>{
@@ -847,7 +868,9 @@ function pickRep(hourly, scope, sr, ss, nowHour){
 function scoreSpecies(env, sp, scope, nowHour){
   const deep = sp.depth==='deep';                  // 深場の魚は表面水温を使わない
   const wt=deep? null : waterTempFor(env, sp);     // その魚が居る層の推定水温
-  const tS=deep? sp.deepTemp : tempScore(wt, sp);
+  // 水温が3日で急に下がった直後は、魚の動きが鈍る（釣り人の経験則）。-0.5℃までは影響なし、-2℃で2割減まで
+  const tr=env.sstTrend, trendF=(!deep && tr!=null && tr<-.5)? clamp(1+(tr+.5)*.13,.8,1) : 1;
+  const tS=(deep? sp.deepTemp : tempScore(wt, sp))*trendF;
   const seaS=smoothMonthly(sp.season, env.dateStr, .4);
   const wS=weatherScore(env, sp);
   const type=env.tideDay?env.tideDay.type:'mid';
@@ -858,17 +881,26 @@ function scoreSpecies(env, sp, scope, nowHour){
   const hourly=[];
   for(let h=0; h<=23; h++){
     const move=movingAt(h, ex);
-    const tideF = typeS*0.5 + move*0.5;            // 潮回りの良さ×その時間の潮の動き
+    // 潮回りの良さ×その時間の潮の動き。富山湾（日本海）は潮位差が小さく（20〜40cm程度）潮の流れも弱いので、
+    // その日の潮位差に応じて効き目を弱める（120cmで満額、40cm以下は4割）
+    const tideRaw = typeS*0.5 + move*0.5;
+    const tideK = (env.tideDay&&env.tideDay.range!=null)? clamp(env.tideDay.range/120,.4,1) : 1;
+    const tideF = .6 + (tideRaw-.6)*tideK;
     const timeF = timeFactorAt(h, sr, ss, sp);
     const total = tS*sp.weight.temp + seaS*sp.weight.season + tideF*sp.weight.tide
                 + timeF*sp.weight.time + wS*sp.weight.weather;
     hourly.push({h, score:clamp(total,0,1), move, tideF, timeF, label:timeLabel(h,sr,ss)});
   }
   const peak = pickRep(hourly, scope||'day', sr, ss, nowHour);
-  return {sp, score:peak.score, peak, hourly,
-    f:{temp:tS,season:seaS,tide:peak.tideF,time:peak.timeF,weather:wS,type,wt}, env};
+  // その日の点数＝範囲内の上位3時間の平均（いい時間が1時間だけの日より、長く続く日を上にする）
+  const top=topHours(hourly, scope||'day', sr, ss, nowHour, 3);
+  const dayScore = top.length? top.reduce((a,c)=>a+c.score,0)/top.length : peak.score;
+  return {sp, score:dayScore, peak, hourly, goodHours:hourly.filter(c=>c.score>=GRADE_A).length,
+    f:{trend:tr,temp:tS,season:seaS,tide:peak.tideF,time:peak.timeF,weather:wS,type,wt}, env};
 }
-function gradeCls(pct){ return pct>=75?'A':pct>=58?'B':pct>=42?'C':'D'; }
+// ◎○△×の線（2026-12-01見直し）。1年×全魚種×潮のパターンで、◎がおよそ上位4分の1になるように決めた（check/tsushinbo.js）
+const GRADE_A=.80, GRADE_B=.63, GRADE_C=.45;
+function gradeCls(pct){ return pct>=GRADE_A*100?'A':pct>=GRADE_B*100?'B':pct>=GRADE_C*100?'C':'D'; }
 
 //=================== 釣行ログ連携（あなたの実績） ===================
 // 釣行ログ(kayak-fishing-log)と同一オリジンなので localStorage を共有できる
@@ -925,9 +957,9 @@ function personalStats(sp, todaySst){
   return {total,hits,bandTotal,bandHits};
 }
 function grade(score){
-  if(score>=.75) return {k:'A',mk:'◎',label:'超狙い目'};
-  if(score>=.58) return {k:'B',mk:'○',label:'チャンスあり'};
-  if(score>=.42) return {k:'C',mk:'△',label:'渋め'};
+  if(score>=GRADE_A) return {k:'A',mk:'◎',label:'超狙い目'};
+  if(score>=GRADE_B) return {k:'B',mk:'○',label:'チャンスあり'};
+  if(score>=GRADE_C) return {k:'C',mk:'△',label:'渋め'};
   return {k:'D',mk:'×',label:'厳しい'};
 }
 
@@ -1080,7 +1112,7 @@ function renderBest(r, isRef){
   </div>`;
 }
 // 魚×時間の早見表（この道具だけの部品）
-function heatColor(p){ return p>=92?'#0b2747':p>=84?'#1f4a78':p>=75?'#3d6c9c':p>=58?'#7fa2c6':p>=42?'#bfd0e2':'#edf1f5'; }
+function heatColor(p){ return p>=93?'#0b2747':p>=87?'#1f4a78':p>=GRADE_A*100?'#3d6c9c':p>=GRADE_B*100?'#7fa2c6':p>=GRADE_C*100?'#bfd0e2':'#edf1f5'; }
 function renderHeat(results, h0, h1, scopeLbl){
   const hrs=[]; for(let h=h0; h<=h1; h++) hrs.push(h);
   const rows=results.map(r=>{
