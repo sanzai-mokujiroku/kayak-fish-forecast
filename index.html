@@ -428,7 +428,7 @@
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
     利用状況を知るため、開かれた回数を数えています（GoatCounter・クッキー不使用・個人は特定しません）。<br>
-    <span style="opacity:.7">版 2026-11-28 v30（開かれた回数の計測を追加。判定は変更なし）</span>
+    <span style="opacity:.7">版 2026-12-01 v31（旬の点数を日割りに。月をまたいでも急に変わらない）</span>
   </p>
 </div>
 
@@ -638,6 +638,24 @@ function weekdayOf(dateStr){ const [y,m,d]=dateStr.split('-').map(Number); retur
 function mdLabel(dateStr){ const [,m,d]=dateStr.split('-').map(Number); return `${m}/${d}`; }
 function mdjp(dateStr){ const [,m,d]=dateStr.split('-').map(Number); return `${m}月${d}日`; }
 function monthOf(dateStr){ return +dateStr.slice(5,7); }
+// 月ごとの表（旬・水温の層の差）を、日付でなめらかにつなぐ。
+// 各月の値は「その月の真ん中（15日ごろ）」の値とみなし、前後の月と日割りで直線的に混ぜる。
+// これで月末→月初に点数が段差のように変わらない（例：11/30と12/1がほぼ同じ点になる）。
+const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+function smoothMonthly(table, dateStr, fallback){
+  const m=+dateStr.slice(5,7), d=+dateStr.slice(8,10);
+  const val=k=>{ const v=table[k]; return v==null? fallback : v; };
+  const len=MDAYS[m-1], mid=(len+1)/2;            // 月の真ん中（31日の月なら16日）
+  if(d>=mid){                                       // 後半：今月→来月へ
+    const n=m===12?1:m+1;
+    const f=(d-mid)/(len-mid + (MDAYS[n-1]+1)/2);
+    return val(m)+(val(n)-val(m))*f;
+  } else {                                          // 前半：先月→今月へ
+    const p=m===1?12:m-1, plen=MDAYS[p-1], pmid=(plen+1)/2;
+    const f=(plen-pmid+d)/(plen-pmid+mid);
+    return val(p)+(val(m)-val(p))*f;
+  }
+}
 function hm2dec(hm){ const [h,m]=hm.split(':').map(Number); return h+(m||0)/60; }
 function dec2hm(x){ const h=Math.floor(x), m=Math.round((x-h)*60); return `${h}:${pad(m)}`; }
 function clamp(x,a,b){ return Math.max(a,Math.min(b,x)); }
@@ -773,7 +791,7 @@ const DEPTH_LABEL  = {surface:'表層', mid:'中層', bottom:'底'};
 function waterTempFor(env, sp){
   if(env.sstAvg==null) return null;
   const d = DEPTH_FACTOR[sp.depth] ?? .5;
-  return env.sstAvg - (STRATIFICATION[env.month] ?? 0) * d;
+  return env.sstAvg - smoothMonthly(STRATIFICATION, env.dateStr, 0) * d;
 }
 
 //=================== 魚種スコアリング ===================
@@ -830,7 +848,7 @@ function scoreSpecies(env, sp, scope, nowHour){
   const deep = sp.depth==='deep';                  // 深場の魚は表面水温を使わない
   const wt=deep? null : waterTempFor(env, sp);     // その魚が居る層の推定水温
   const tS=deep? sp.deepTemp : tempScore(wt, sp);
-  const seaS=sp.season[env.month]??.4;
+  const seaS=smoothMonthly(sp.season, env.dateStr, .4);
   const wS=weatherScore(env, sp);
   const type=env.tideDay?env.tideDay.type:'mid';
   const typeS=sp.tideType[type];
@@ -954,7 +972,7 @@ function factorChips(r){
 function renderEnv(env){
   const sst = env.sstAvg!=null? `${env.sstAvg.toFixed(1)}<small> ℃</small>` : '<small>取得不可</small>';
   // 夏は表面だけが熱い。底の推定水温を併記して、判定の根拠が見えるようにする
-  const strat = STRATIFICATION[env.month] ?? 0;
+  const strat = smoothMonthly(STRATIFICATION, env.dateStr, 0);
   const sstSub = (env.sstAvg!=null && strat>=1)
     ? `<span class="sub">表面の値です／底は約${(env.sstAvg-strat).toFixed(1)}℃と推定</span>` : '';
   const wxTxt = env.dayCode!=null? (WMO[env.dayCode]||'—') : '—';
