@@ -644,7 +644,7 @@ function mdjp(dateStr){ const [,m,d]=dateStr.split('-').map(Number); return `${m
 function monthOf(dateStr){ return +dateStr.slice(5,7); }
 function shiftDate(dateStr,days){ const d=new Date(dateStr+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
 // 水温の補正（℃）：気象モデルの水温は、水産研究所が実際に測った富山湾の水温（17定点平均）より高めに出る。
-// 2025-12〜2026-08の観測6回で、モデル−実測の平均は +0.63℃（6回中5回で高め）。その分を差し引く（2026-12-01）。
+// 2024-10〜2026-08の観測8回で、モデル−実測の平均は +0.61℃（8回中7回で高め。外れは春の1回 -0.58℃）。その分を差し引く（2026-12-01）。
 const SST_BIAS = -0.6;
 // 月ごとの表（旬・水温の層の差）を、日付でなめらかにつなぐ。
 // 各月の値は「その月の真ん中（15日ごろ）」の値とみなし、前後の月と日割りで直線的に混ぜる。
