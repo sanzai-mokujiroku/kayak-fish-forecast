@@ -162,6 +162,8 @@
   .zukan-link{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--sea);text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:9px;text-align:center}
   .tackle{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5;background:var(--bg);border-radius:9px;padding:8px 10px}
   .tackle b{color:var(--fg)}
+  .bloglink{display:block;margin:12px 0 4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-size:13.5px;line-height:1.5}
+  .bloglink b{color:var(--sea)}
   .sharebar{display:flex;gap:8px;margin:14px 0 0}
   .sharebar button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--sea);
     border-radius:10px;padding:9px 6px;font-size:12.5px;font-weight:800;cursor:pointer}
@@ -432,7 +434,7 @@
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
     利用状況を知るため、開かれた回数を数えています（GoatCounter・クッキー不使用・個人は特定しません）。<br>
-    <span style="opacity:.7">版 2026-12-02 v33（アジの適水温を資料に合わせた・雨のあとの濁りを、澄み潮を好む魚にしっかり効かせる。v32：旬を富山県の10年分の漁獲に合わせた ほか）</span>
+    <span style="opacity:.7">版 2026-12-02 v34（今月の狙い魚のブログ記事へのリンクを追加。v33：アジの適水温を資料に合わせた・雨のあとの濁りを、澄み潮を好む魚にしっかり効かせる。v32：旬を富山県の10年分の漁獲に合わせた ほか）</span>
   </p>
 </div>
 
@@ -1138,6 +1140,20 @@ function renderHeat(results, h0, h1, scopeLbl){
     <div class="lg"><span>うすい</span><i style="background:#edf1f5"></i><i style="background:#bfd0e2"></i><i style="background:#7fa2c6"></i><i style="background:#3d6c9c"></i><i style="background:#1f4a78"></i><i style="background:#0b2747"></i><span>こい＝釣れそう</span></div>
   </div>`;
 }
+// ブログの「今月の狙い魚」記事への道（公開済みのものだけ出す。今の月＝日本時間で判定）
+const BLOG_MONTH=[
+  ['2026-09-04T12:00:00+09:00',9,'https://kayak-papa.hatenablog.com/entry/2026/09/04/120000','9月の富山湾で釣れそうな魚'],
+  ['2026-10-02T21:00:00+09:00',10,'https://kayak-papa.hatenablog.com/entry/2026/10/02/210000','10月の富山湾で釣れそうな魚ベスト5'],
+  ['2026-11-01T21:00:00+09:00',11,'https://kayak-papa.hatenablog.com/entry/2026/11/01/210000','11月の富山湾で釣れそうな魚ベスト5'],
+  ['2026-12-01T21:00:00+09:00',12,'https://kayak-papa.hatenablog.com/entry/2026/12/01/210000','12月の富山湾で釣れそうな魚ベスト5'],
+];
+const BLOG_CAL=['2026-12-08T21:00:00+09:00','https://kayak-papa.hatenablog.com/entry/2026/12/08/210000','富山湾で釣れる魚 月別カレンダー（1〜12月）'];
+function blogLink(){
+  const now=Date.now(), m=new Date(now+9*3600e3).getUTCMonth()+1;
+  const hit=BLOG_MONTH.filter(b=>b[1]===m && Date.parse(b[0])<=now).pop();
+  const b = hit ? [hit[2],hit[3]] : (Date.parse(BLOG_CAL[0])<=now ? [BLOG_CAL[1],BLOG_CAL[2]] : null);
+  return b ? `<a class="bloglink" href="${b[0]}">📖 ブログで読む：<b>${b[1]}</b><br><span style="opacity:.75">網の漁獲と、予報の順位を比べています</span></a>` : '';
+}
 function renderDay(off){
   if(!DATA) return;
   TRIPS = readTrips();
@@ -1159,6 +1175,7 @@ function renderDay(off){
   const h1 = scope==='my'?MY_TO : scope==='now'||scope==='all'?23 : Math.min(23,Math.ceil(env.sunset));
   const html = stopNote + renderBest(results[0], isRef) + renderEnv(env)
     + renderHeat(results, h0, Math.max(h0,h1), scopeLbl)
+    + blogLink()
     + `<p class="fishhead">魚ごとの説明</p>`
     + `<div class="fishlist">` + results.map((r,i)=>renderFish(r,isToday,nowHour,false,isRef)).join('') + `</div>`
     + banner + renderTide(env)
