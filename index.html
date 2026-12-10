@@ -434,7 +434,7 @@
     気象・海象データ：Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）<br>
     潮汐データ：<a href="https://tide736.net/" target="_blank" rel="noopener">tide736.net</a>（気象庁 潮位表をもとに算出）<br>
     利用状況を知るため、開かれた回数を数えています（GoatCounter・クッキー不使用・個人は特定しません）。<br>
-    <span style="opacity:.7">版 2026-12-02 v34（今月の狙い魚のブログ記事へのリンクを追加。v33：アジの適水温を資料に合わせた・雨のあとの濁りを、澄み潮を好む魚にしっかり効かせる。v32：旬を富山県の10年分の漁獲に合わせた ほか）</span>
+    <span style="opacity:.7">版 2026-12-10 v35（月別カレンダー記事の公開日を12/11に変更。v34：今月の狙い魚のブログ記事へのリンクを追加。v33：アジの適水温を資料に合わせた・雨のあとの濁りを、澄み潮を好む魚にしっかり効かせる。v32：旬を富山県の10年分の漁獲に合わせた ほか）</span>
   </p>
 </div>
 
@@ -1147,7 +1147,7 @@ const BLOG_MONTH=[
   ['2026-11-01T21:00:00+09:00',11,'https://kayak-papa.hatenablog.com/entry/2026/11/01/210000','11月の富山湾で釣れそうな魚ベスト5'],
   ['2026-12-01T21:00:00+09:00',12,'https://kayak-papa.hatenablog.com/entry/2026/12/01/210000','12月の富山湾で釣れそうな魚ベスト5'],
 ];
-const BLOG_CAL=['2026-12-08T21:00:00+09:00','https://kayak-papa.hatenablog.com/entry/2026/12/08/210000','富山湾で釣れる魚 月別カレンダー（1〜12月）'];
+const BLOG_CAL=['2026-12-11T21:00:00+09:00','https://kayak-papa.hatenablog.com/entry/2026/12/11/210000','富山湾で釣れる魚 月別カレンダー（1〜12月）'];
 function blogLink(){
   const now=Date.now(), m=new Date(now+9*3600e3).getUTCMonth()+1;
   const hit=BLOG_MONTH.filter(b=>b[1]===m && Date.parse(b[0])<=now).pop();
